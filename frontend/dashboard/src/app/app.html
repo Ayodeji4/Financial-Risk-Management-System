@@ -1,0 +1,161 @@
+<main class="dashboard">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">R</span>
+      <span>RiskFrame</span>
+    </div>
+    <nav aria-label="Primary navigation">
+      <a class="active" href="#"><span>▦</span> Overview</a>
+      <a href="#"><span>♙</span> Profiles</a>
+      <a href="#"><span>↗</span> Exposure</a>
+      <a href="#"><span>◎</span> Monitoring</a>
+      <a href="#"><span>▤</span> Reports</a>
+    </nav>
+  </aside>
+
+  <section class="content">
+    <header>
+      <div>
+        <p class="eyebrow">Portfolio intelligence</p>
+        <h1>{{ title() }}</h1>
+      </div>
+      <button type="button">Export report</button>
+    </header>
+
+    @if (isLoading()) {
+      <p class="status-message" role="status">Loading risk profiles...</p>
+    } @else if (loadError(); as error) {
+      <div class="error-message" role="alert">
+        <p>{{ error }}</p>
+        <button type="button" class="secondary" (click)="loadProfiles()">Retry</button>
+      </div>
+    }
+
+    <section class="metrics" aria-label="Risk summary">
+      <article>
+        <p>Total exposure</p>
+        <strong>{{ totalExposure() / 1000000 | number:'1.2-2' }}M</strong>
+        <span>Across current profiles</span>
+      </article>
+      <article>
+        <p>High-risk accounts</p>
+        <strong>{{ highRiskCount() }}</strong>
+        <span>of {{ profiles().length }} profiles</span>
+      </article>
+      <article>
+        <p>Average risk score</p>
+        <strong>{{ averageRiskScore() }}</strong>
+        <span>Across current profiles</span>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Credit portfolio</p>
+          <h2>Risk profiles</h2>
+        </div>
+        <button type="button" class="secondary">Add profile</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Profile</th>
+              <th>Type</th>
+              <th>Credit exposure</th>
+              <th>Risk score</th>
+              <th>Classification</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (profile of profiles(); track profile.name) {
+              <tr>
+                <td><strong>{{ profile.name }}</strong></td>
+                <td>{{ profile.type }}</td>
+                <td>{{ profile.creditExposure | currency:'USD':'symbol':'1.0-0' }}</td>
+                <td>
+                  <div class="score"><span [style.width.%]="profile.riskScore"></span></div>
+                  {{ profile.riskScore }}
+                </td>
+                <td>
+                  <span class="badge" [class.high]="profile.riskLevel === 'HIGH'">
+                    {{ profile.riskLevel }}
+                  </span>
+                </td>
+              </tr>
+            }
+            @empty {
+              <tr>
+                <td colspan="5">No risk profiles found.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="charts" aria-label="Credit portfolio charts">
+      <article class="panel chart-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Exposure analysis</p>
+            <h2>Exposure by profile</h2>
+          </div>
+        </div>
+        <div class="bar-chart" role="img" aria-label="Credit exposure by risk profile">
+          @for (profile of profiles(); track profile.name) {
+            <div class="bar-row">
+              <span class="bar-label">{{ profile.name }}</span>
+              <div class="bar-track">
+                <span
+                  class="bar"
+                  [style.width.%]="(profile.creditExposure / maxExposure()) * 100"
+                ></span>
+              </div>
+              <strong class="bar-value">
+                {{ profile.creditExposure | currency:'USD':'symbol':'1.0-0' }}
+              </strong>
+            </div>
+          } @empty {
+            <p class="empty-chart">No profiles to display.</p>
+          }
+        </div>
+      </article>
+
+      <article class="panel chart-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Risk distribution</p>
+            <h2>Exposure by classification</h2>
+          </div>
+        </div>
+        <div class="pie-chart-content">
+          <div
+            class="pie-chart"
+            [style.background]="riskBreakdownGradient()"
+            role="img"
+            aria-label="Credit exposure split by risk classification"
+          >
+            <div class="pie-total">
+              <span>Total exposure</span>
+              <strong>{{ totalExposure() | currency:'USD':'symbol':'1.0-0' }}</strong>
+            </div>
+          </div>
+          <ul class="chart-legend">
+            @for (item of riskBreakdown(); track item.level) {
+              <li>
+                <span class="legend-label">
+                  <span class="legend-swatch" [style.background]="item.color"></span>
+                  {{ item.level }}
+                </span>
+                <strong>{{ item.percentage | number:'1.0-0' }}%</strong>
+              </li>
+            }
+          </ul>
+        </div>
+      </article>
+    </section>
+  </section>
+</main>

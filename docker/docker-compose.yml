@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: riskdb
+      POSTGRES_USER: risk
+      POSTGRES_PASSWORD: risk
+    ports:
+      - "5432:5432"
+    volumes:
+      - risk-postgres:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: ../backend/api
+      dockerfile: Dockerfile
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/riskdb
+      DB_USERNAME: risk
+      DB_PASSWORD: risk
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+
+volumes:
+  risk-postgres:
