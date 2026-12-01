@@ -37,7 +37,7 @@ describe('RiskProfileService', () => {
     service.getProfiles().subscribe((result) => (response = result));
 
     const request = httpTestingController.expectOne(
-      'http://localhost:8080/api/risk-profiles'
+      'http://localhost:8082/api/risk-profiles'
     );
     expect(request.request.method).toBe('GET');
     request.flush(profiles);

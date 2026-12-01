@@ -85,4 +85,15 @@ describe('App', () => {
     );
     expect(compiled.querySelector('[role="alert"] button')?.textContent).toContain('Retry');
   });
+
+  it('should display the API message when the database is unavailable', () => {
+    const message = 'The database is not connected. Start or connect the database, then retry.';
+    riskProfileService.getProfiles.and.returnValue(
+      throwError(() => new HttpErrorResponse({ status: 503, error: { message } }))
+    );
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('[role="alert"]')?.textContent).toContain(message);
+  });
 });

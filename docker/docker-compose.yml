@@ -18,8 +18,9 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/riskdb
       DB_USERNAME: risk
       DB_PASSWORD: risk
+      JPA_DDL_AUTO: update
     ports:
-      - "8080:8080"
+      - "8082:8082"
     depends_on:
       - postgres
 

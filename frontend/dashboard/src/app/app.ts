@@ -86,10 +86,15 @@ export class App implements OnInit {
       },
       error: (error: unknown) => {
         console.error('Failed to load risk profiles from the API', error);
+        const apiMessage =
+          error instanceof HttpErrorResponse && typeof error.error?.message === 'string'
+            ? error.error.message
+            : null;
         this.loadError.set(
-          error instanceof HttpErrorResponse && error.status > 0
-            ? `Could not load risk profiles (HTTP ${error.status}). Check the API and try again.`
-            : 'Could not connect to the API. Make sure the backend is running, then try again.'
+          apiMessage ??
+            (error instanceof HttpErrorResponse && error.status > 0
+              ? `Could not load risk profiles (HTTP ${error.status}). Check the API and try again.`
+              : 'Could not connect to the API. Make sure the backend is running, then try again.')
         );
         this.isLoading.set(false);
       }

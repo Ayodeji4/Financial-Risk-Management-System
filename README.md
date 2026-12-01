@@ -1,7 +1,11 @@
-# Financial-Risk-Management-System
-A mini version of an enterprise credit risk management platform.  
+n
 
-Features: 
+# Financial-Risk-Management-System
+
+A mini version of an enterprise credit risk management platform.
+
+Features:
+
 - Customer and company risk profiles.
 - Credit exposure calculations.
 - Risk scoring and classification.
@@ -9,7 +13,7 @@ Features:
 - Interactive Angular dashboard.
 - PDF and Excel report generation.
 
-Technology: 
+Technology:
 Java, Spring Boot, Angular, PostgreSQL, Docker, JUnit.
 
 ## Project structure
@@ -23,7 +27,7 @@ Java, Spring Boot, Angular, PostgreSQL, Docker, JUnit.
 
 ### Prerequisites
 
-- Java 25 or later
+- Java 24 or later
 - Node.js and npm
 - Docker Desktop (to run PostgreSQL and the API with Docker Compose)
 
@@ -35,7 +39,7 @@ From the repository root, start PostgreSQL and the Spring Boot API:
 docker compose -f docker/docker-compose.yml up --build
 ```
 
-The API will be available at `http://localhost:8080`.
+The API will be available at `http://localhost:8082`.
 
 ### Start the Angular dashboard
 
